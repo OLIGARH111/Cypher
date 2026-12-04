@@ -1,9 +1,9 @@
 {
-  "version": "1.1.3",
-  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.1.3_x64-update.exe",
-  "sha256": "7b0edd0ea080bf7860d33a22c82f75f7272b8359d8e088ab769cd3666d01cd69",
-  "size": 129137,
-  "notes": "Cypher 1.1.3: Operator стабильнее получает доступ к окнам. Элементы ищутся по всему окну, поэтому браузеры, Office и VS Code больше не дают ошибку «Target is missing or ambiguous». Смена заголовка окна не прерывает действие, свёрнутое окно разворачивается, флажки и списки нажимаются, для окон программ от администратора выводится понятная ошибка. Патч backend для установленного Cypher 1.1.2 с оболочкой 1.0.9. Новую установку начинайте с Cypher_1.0.9_x64-setup.exe или полного Cypher_1.1.1_x64-setup.exe, затем проверьте обновления. Настройки и база не изменяются.",
+  "version": "1.1.4",
+  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.1.4_x64-update.exe",
+  "sha256": "52f756b4c3663161337df383933621ce5bd15b18ff057f2dd3912be05785eb3f",
+  "size": 138604,
+  "notes": "Cypher 1.1.4: исправлена ошибка «name 'json' is not defined», из-за которой Operator не мог вернуть ни одного успешного результата (список окон, элементы, нажатия). Если нужной программы нет среди окон (закрыта или свёрнута в трей), агент сначала запускает её. Патч backend для установленного Cypher 1.1.2 или 1.1.3 с оболочкой 1.0.9. Новую установку начинайте с Cypher_1.0.9_x64-setup.exe или полного Cypher_1.1.1_x64-setup.exe, затем проверьте обновления. Настройки и база не изменяются.",
   "published": "2026-12-04",
-  "signature": "EgzZiQcH6W3enSdchAxqDqSeA1F+UZssBRvtfwcEMnatJLqEL4NKOWEpGhGLvB5rKTD1S91nRZ0oDAi/BhykDg=="
+  "signature": "eTWwb2ZMOfBrBdlcWAZj7ivbouCL6r3yloT5Bf1utRu9GdEs4BEhLpmZWVo1PClnAhWoL3Cw+AXPkkS4Mjk8Bg=="
 }
