@@ -24,7 +24,7 @@ class Action:
 
 ACTIONS: dict[str, Action] = {a.name: a for a in (
     Action("operator_windows", "Operator: окна", {}, "список окон для UI Automation", automation=False),
-    Action("operator_inspect", "Operator: элементы окна", {"window": str}, "посмотреть элементы одного окна; сначала обязательно этот шаг, затем отдельный раунд планирования с полученными target", automation=False),
+    Action("operator_inspect", "Operator: элементы окна", {"window": str, "query": str}, "посмотреть элементы одного окна (полный заголовок из operator_windows; query — необязательная часть названия нужного элемента для больших окон); сначала обязательно этот шаг, затем отдельный раунд планирования с полученными target", automation=False),
     Action("operator_read", "Operator: чтение документа", {"target": str}, "прочитать текст элемента по target из operator_inspect", automation=False),
     Action("operator_invoke", "Operator: нажатие", {"target": str}, "нажать кнопку по target из последнего operator_inspect; после изменения нужно новое наблюдение", confirm=True, automation=False),
     Action("operator_set_value", "Operator: ввод текста", {"target": str, "text": str}, "заменить текст поля по target из последнего operator_inspect", confirm=True, automation=False),
@@ -98,6 +98,8 @@ def validate_step(raw: dict, for_automation: bool = False) -> dict:
             if name == "watch_window" and key in ("kind", "text"):
                 continue
             if key in ("engine", "mode", "value"):
+                continue
+            if name == "operator_inspect" and key == "query":
                 continue
             raise PlanError(f"{name}: не указан параметр {key}")
         value = src[key]
