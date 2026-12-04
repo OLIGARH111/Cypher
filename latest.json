@@ -1,9 +1,9 @@
 {
-  "version": "1.1.2",
-  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.1.2_x64-update.exe",
-  "sha256": "dc0a81443af8ae81d2d1b4f40bd4b79f63a2d06d78bead149faeff609b2c7eee",
-  "size": 144012,
-  "notes": "Cypher 1.1.2: команда «скажи, когда». Сайфер один раз следит за активным окном и сообщает, когда появится названный текст, ошибка или окно закроется. Окно только читается, пароли не читаются, нажатий нет. Патч backend для уже установленного Cypher 1.1.1 с оболочкой 1.0.9. Новую установку начинайте с Cypher_1.0.9_x64-setup.exe или полного Cypher_1.1.1_x64-setup.exe, затем проверьте обновления. Настройки и база не изменяются.",
-  "published": "2026-11-20",
-  "signature": "PPzMMxoMFH0VEXpDuJReH2toMJUhbUM4I1XBxHnIwQadlHyqhs71419BFrmfrgl708DaPzUK8x4/5IOPb4xWAA=="
+  "version": "1.1.3",
+  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.1.3_x64-update.exe",
+  "sha256": "7b0edd0ea080bf7860d33a22c82f75f7272b8359d8e088ab769cd3666d01cd69",
+  "size": 129137,
+  "notes": "Cypher 1.1.3: Operator стабильнее получает доступ к окнам. Элементы ищутся по всему окну, поэтому браузеры, Office и VS Code больше не дают ошибку «Target is missing or ambiguous». Смена заголовка окна не прерывает действие, свёрнутое окно разворачивается, флажки и списки нажимаются, для окон программ от администратора выводится понятная ошибка. Патч backend для установленного Cypher 1.1.2 с оболочкой 1.0.9. Новую установку начинайте с Cypher_1.0.9_x64-setup.exe или полного Cypher_1.1.1_x64-setup.exe, затем проверьте обновления. Настройки и база не изменяются.",
+  "published": "2026-12-04",
+  "signature": "EgzZiQcH6W3enSdchAxqDqSeA1F+UZssBRvtfwcEMnatJLqEL4NKOWEpGhGLvB5rKTD1S91nRZ0oDAi/BhykDg=="
 }
