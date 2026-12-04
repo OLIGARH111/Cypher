@@ -1,6 +1,6 @@
 """Build payload.zip (patch.json + changed backend files) for apply_patch.py.
 
-    python build_payload.py --base <git rev of the previous release> --from 1.1.2 --to 1.1.3 --out dist/payload.zip
+    python build_payload.py --base <rev of 1.1.2> --base <rev of 1.1.3> --from 1.1.2 --to 1.1.4 --out dist/payload.zip
 
 Run from the repository root. Files under src/backend that differ from --base are included;
 "before" hashes come from --base, so the patch only applies over that exact release.
@@ -29,7 +29,7 @@ def base_file(rev, path):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", required=True)
+    parser.add_argument("--base", action="append", required=True, help="git rev of a release this patch applies to; repeat for several")
     parser.add_argument("--from", dest="source", required=True)
     parser.add_argument("--to", dest="target", required=True)
     parser.add_argument("--out", type=Path, default=Path("dist/payload.zip"))
@@ -41,13 +41,13 @@ def main():
             continue
         name = path.relative_to(root).as_posix()
         new = path.read_bytes()
-        old = base_file(args.base, name)
-        if old != new:
-            files[name] = (old, new)
+        olds = [base_file(rev, name) for rev in args.base]
+        if any(old != new for old in olds):
+            files[name] = (olds, new)
     if not files:
-        raise SystemExit("No changes against " + args.base)
+        raise SystemExit("No changes against " + ", ".join(args.base))
     manifest = {"from_version": args.source, "to_version": args.target, "shell_sha256": SHELL_SHA256,
-                "files": {n: {"before": [sha(o) if o is not None else None], "after": sha(d)} for n, (o, d) in files.items()}}
+                "files": {n: {"before": sorted({sha(o) if o is not None else None for o in os if o != d}, key=str), "after": sha(d)} for n, (os, d) in files.items()}}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("patch.json", json.dumps(manifest, indent=2))

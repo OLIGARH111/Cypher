@@ -17,7 +17,8 @@ TOOLS = WRITE_TOOLS | {'operator_windows', 'operator_inspect', 'operator_read'}
 
 ERRORS = {
     'AMBIGUOUS_WINDOW': 'Под это название подходит несколько окон. Укажите полный заголовок из operator_windows.',
-    'WINDOW_NOT_FOUND': 'Окно не найдено. Посмотрите точные заголовки через operator_windows.',
+    'WINDOW_NOT_FOUND': ('Окно не найдено: программа не открыта или свёрнута в трей. Сначала запустите её '
+                         'через launch_app, затем повторите operator_windows и возьмите точный заголовок.'),
     'WINDOW_GONE': 'Окно закрыто или пересоздано. Сначала повторите operator_inspect.',
     'WINDOW_BLOCKED': 'Этим приложением Operator управлять не может.',
     'TARGET_MISSING': 'Элемент пропал из окна. Сначала повторите operator_inspect.',
