@@ -1,0 +1,16 @@
+{
+  "id": "jarvis.study",
+  "name": "Учёба",
+  "version": "1.0",
+  "author": "Cypher",
+  "description": "Режим учёбы без отвлечений, полезные учебные сайты и объяснения «как репетитор».",
+  "permissions": ["web", "apps", "media", "assistant"],
+  "commands": [
+    {"title": "Режим учёбы", "phrases": ["режим учёбы", "режим учебы", "садимся за уроки"], "reply": "Режим учёбы включён. Удачи!",
+     "steps": [{"action": "minimize_all", "args": {}, "title": "Свернуть все окна"},
+               {"action": "set_volume", "args": {"level": 15}, "title": "Тише"},
+               {"action": "open_url", "args": {"url": "https://translate.yandex.ru"}, "title": "Переводчик"}]}
+  ],
+  "sites": {"учи ру": "https://uchi.ru", "фоксфорд": "https://foxford.ru", "решу егэ": "https://ege.sdamgia.ru", "вольфрам": "https://www.wolframalpha.com"},
+  "instructions": "Когда пользователь просит помочь с учёбой или домашним заданием, объясняй пошагово, как репетитор: сначала наводящие вопросы и ход решения, затем проверка понимания. Не выдавай сразу только готовый ответ."
+}

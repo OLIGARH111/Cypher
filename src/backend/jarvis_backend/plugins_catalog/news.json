@@ -1,0 +1,15 @@
+{
+  "id": "jarvis.news",
+  "name": "Новости",
+  "version": "1.0",
+  "author": "Cypher",
+  "description": "Краткие сводки новостей с источниками: главное за день и технологии.",
+  "permissions": ["internet", "web"],
+  "commands": [
+    {"title": "Главные новости", "phrases": ["главные новости", "что нового в мире", "новости дня"],
+     "steps": [{"action": "web_research", "args": {"query": "главные новости сегодня", "mode": "summary"}, "title": "Сводка новостей"}]},
+    {"title": "Новости технологий", "phrases": ["новости технологий", "что нового в айти"],
+     "steps": [{"action": "web_research", "args": {"query": "новости технологий и IT сегодня", "mode": "summary"}, "title": "IT-новости"}]}
+  ],
+  "sites": {"рбк": "https://www.rbc.ru", "3д ньюс": "https://3dnews.ru", "ixbt": "https://www.ixbt.com"}
+}

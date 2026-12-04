@@ -1,0 +1,19 @@
+{
+  "id": "jarvis.music",
+  "name": "Музыкальный пульт",
+  "version": "1.0",
+  "author": "Cypher",
+  "description": "Готовые музыкальные режимы: фон для работы, громкость для фильма, быстрые станции на YouTube.",
+  "permissions": ["media", "web"],
+  "commands": [
+    {"title": "Музыка для работы", "phrases": ["музыка для работы", "рабочая музыка", "включи фон"], "reply": "Включаю спокойную музыку для работы.",
+     "steps": [{"action": "web_search", "args": {"query": "lofi hip hop radio", "engine": "youtube"}, "title": "Lofi на YouTube"},
+               {"action": "set_volume", "args": {"level": 25}, "title": "Громкость 25%"}]},
+    {"title": "Режим кино", "phrases": ["режим кино", "громкость для фильма"], "reply": "Громкость для фильма — 60%.",
+     "steps": [{"action": "set_mute", "args": {"muted": false}, "title": "Включить звук"},
+               {"action": "set_volume", "args": {"level": 60}, "title": "Громкость 60%"}]},
+    {"title": "Тихий режим", "phrases": ["тихий режим", "сделай совсем тихо"], "reply": "Тихо: громкость 10%.",
+     "steps": [{"action": "set_volume", "args": {"level": 10}, "title": "Громкость 10%"}]}
+  ],
+  "sites": {"lofi радио": "https://www.youtube.com/results?search_query=lofi+radio", "радио рекорд": "https://www.radiorecord.ru"}
+}

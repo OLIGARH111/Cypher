@@ -1,0 +1,17 @@
+{
+  "id": "jarvis.streamer",
+  "name": "Стример",
+  "version": "1.0",
+  "author": "Cypher",
+  "description": "Подготовка к стриму одной фразой: OBS, Discord, панель Twitch.",
+  "permissions": ["apps", "web", "media"],
+  "commands": [
+    {"title": "Готовимся к стриму", "phrases": ["готовимся к стриму", "запускай стрим", "режим стримера"], "reply": "Всё для стрима открыто. Удачного эфира!",
+     "steps": [{"action": "launch_app", "args": {"name": "obs"}, "title": "OBS Studio"},
+               {"action": "launch_app", "args": {"name": "discord"}, "title": "Discord"},
+               {"action": "wait", "args": {"seconds": 3}, "title": "Подождать запуск"},
+               {"action": "open_url", "args": {"url": "https://dashboard.twitch.tv"}, "title": "Панель Twitch"},
+               {"action": "set_volume", "args": {"level": 40}, "title": "Громкость 40%"}]}
+  ],
+  "sites": {"панель твича": "https://dashboard.twitch.tv", "донат": "https://www.donationalerts.com"}
+}
