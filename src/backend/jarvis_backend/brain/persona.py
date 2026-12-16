@@ -67,11 +67,15 @@ Formatting: use Markdown (lists, headings, fenced code with a language tag) wher
 
 VOICE_RU = """Этот запрос пришёл голосом, твой ответ будет прочитан вслух синтезатором речи.
 Отвечай кратко и разговорно: обычно 1–3 предложения, если пользователь не попросил подробнее.
+Начинай сразу с полезного ответа: первое предложение по возможности не длиннее 12 слов и заканчивается точкой.
+Не заполняй ожидание пустыми обещаниями; результаты действий сообщай только после выполнения инструмента.
 Не используй таблицы, списки с символами, Markdown, эмодзи и блоки кода; числа и единицы пиши так, как их произносят.
 Распознавание речи иногда ошибается: если запрос звучит бессмысленно, вежливо переспроси."""
 
 VOICE_EN = """This request came by voice; your answer will be read aloud by a speech synthesizer.
 Keep it short and conversational: usually 1-3 sentences unless the user asks for detail.
+Start with the useful answer: keep the first sentence to about 12 words and end it with a period.
+Do not fill time with empty promises; report action results only after the tool has completed.
 No tables, bullet symbols, Markdown, emoji or code blocks; write numbers and units the way they are spoken.
 Speech recognition sometimes makes mistakes: if the request sounds meaningless, politely ask again."""
 

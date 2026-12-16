@@ -86,6 +86,17 @@ class ChatService:
     def start(self, request: ChatRequest, emit: Emit) -> asyncio.Task[None]:
         if request.request_id in self._active:
             raise ValueError("duplicate request_id")
+        if request.voice:
+            from .voice_stream import FirstVoiceClause
+            clause = FirstVoiceClause()
+            original_emit = emit
+
+            async def voice_emit(event):
+                if event.get("type") == "delta":
+                    event = {**event, "text": clause.push(event["text"])}
+                await original_emit(event)
+
+            emit = voice_emit
         task = asyncio.create_task(self._run(request, emit))
         self._active[request.request_id] = task
         task.add_done_callback(lambda _t: self._active.pop(request.request_id, None))

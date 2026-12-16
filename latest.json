@@ -1,9 +1,9 @@
 {
-  "version": "1.1.5",
-  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.1.5_x64-update.exe",
-  "sha256": "20050fb05ce7f2ffdea218b023c5e0729a75078eba0e98f1a55d7b32b2accc4f",
-  "size": 116738,
-  "notes": "Cypher 1.1.5: локальная озвучка Piper обрабатывается отдельно от распознавания микрофона и больше не ждёт в его очереди. Исправлено освобождение голосового обработчика при удалении модели. Патч для Cypher 1.1.4 с исходной оболочкой 1.0.9. Настройки и история сохраняются. Fish Audio и потоковое воспроизведение в этот выпуск не входят.",
+  "version": "1.6.0",
+  "url": "https://raw.githubusercontent.com/OLIGARH111/Cypher/main/Cypher_1.6.0_x64-update.exe",
+  "sha256": "4916645c08ed84861b1e5f4bd5b8a16955b806adccfd063a355eaa91dcb5fe67",
+  "size": 120828,
+  "notes": "Cypher 1.6.0: текущий голос сохранён. Голосовой ответ начинается с короткого предложения; длинная первая фраза может начать озвучиваться на границе части предложения, не ожидая его окончания. Сохранено разделение очередей распознавания и Piper из 1.1.5. Fish Audio не добавлен. Порог тишины микрофона не изменён. Патч для установленного Cypher 1.1.5 с исходной оболочкой 1.0.9. Настройки и история сохраняются.",
   "published": "2026-12-16",
-  "signature": "TcxOLXhAgiGlHa63+jqqfVFckf142AWtokBi3YKAg/TEDAGlZH4n9Adbk87DzzUizAAJzZVvz77srfN1l53CCA=="
+  "signature": "Ov8rfn5Xrn34W8WQHPemXydlVPkHkVqFlfrTG3BUqERt99ucsFp1+yE1Z5A+0KMtm8iyKY/JHV84sDGjLqVKDA=="
 }
