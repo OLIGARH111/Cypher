@@ -32,6 +32,13 @@ class VoiceService:
         self.synthesizer = synthesizer
         self.pack = VoicePack(data_dir)
         self.worker = VoiceWorker(use_process=recognizer is None and synthesizer is None, site_path=self.pack.site_path)
+        # Microphone/wake jobs must not queue ahead of the first spoken answer.
+        # Keep a single synthesis worker so its loaded Piper model is reused.
+        self.speech_worker = VoiceWorker(use_process=synthesizer is None, site_path=self.pack.site_path)
+
+    def shutdown(self) -> None:
+        self.worker.shutdown()
+        self.speech_worker.shutdown()
 
     def status(self) -> dict[str, Any]:
         voice = self.settings.get().voice
@@ -68,10 +75,10 @@ class VoiceService:
     async def on_pack_installed(self) -> None:
         await self.pack.wait()
         # Restart the worker so it picks up the new import path.
-        self.worker.shutdown()
+        self.shutdown()
 
     def remove_pack(self) -> None:
-        self.worker.shutdown()
+        self.shutdown()
         self.pack.remove()
 
     def _voice_ready(self, voice_id: str) -> bool:
@@ -91,6 +98,8 @@ class VoiceService:
         if kind == "stt":
             # Release the model files before deleting them (Windows locks open files).
             self.worker.shutdown()
+        elif kind == "tts":
+            self.speech_worker.shutdown()
         return self.downloads.remove(spec)
 
     async def transcribe(self, wav: bytes, purpose: str) -> dict[str, Any]:
@@ -140,7 +149,7 @@ class VoiceService:
             raise VoiceError("model_missing", f"Голос {voice_id} не загружен", 409)
         job = partial(synth_job, synthesizer=self.synthesizer) if self.synthesizer else synth_job
         try:
-            return await self.worker.run(job, str(self.downloads.model_dir(spec)), voice_id, text, voice.rate, voice.volume)
+            return await self.speech_worker.run(job, str(self.downloads.model_dir(spec)), voice_id, text, voice.rate, voice.volume)
         except ValueError as exc:
             raise VoiceError("nothing_to_say", str(exc)) from exc
         except WorkerCrashed as exc:

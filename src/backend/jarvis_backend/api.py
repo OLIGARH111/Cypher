@@ -152,7 +152,7 @@ def create_app(data_dir: Path, token: str, provider_factory=None,
         state.chat.cancel_all()
         state.voice.downloads.cancel_all()
         state.voice.pack.cancel()
-        state.voice.worker.shutdown()
+        state.voice.shutdown()
         state.storage.close()
         state.memory.close()
 
